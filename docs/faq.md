@@ -152,3 +152,9 @@ echo $?
 立即停止使用，删除路由器上的脚本、配置、hotplug、cron 和日志，并停止分享本项目。不要尝试对抗学校检测、隐藏流量或继续绕过限制。
 
 如果学校要求你说明情况，如实说明是个人学习用途即可；不要提交他人账号、密码或未脱敏的抓包。
+
+## 22. 完全不会 SSH，能让 AI 帮我部署吗？
+
+可以。按 [ai-deploy.md](ai-deploy.md) 复制提示词给能执行命令的 AI 工具（DSH、Claude Code、Codex CLI、Cursor Terminal），它会先问路由器地址、Portal 参数和账号，再执行 `--dry-run`、安装和验证。
+
+注意：纯聊天网页不能执行 `ssh`，只能给你命令；密码敏感时用本地 AI，或让 AI 写占位符，最后自己填 `/etc/campus-login.conf`。

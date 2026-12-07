@@ -133,6 +133,14 @@ sh install.sh
 
 安装脚本会复制文件、设置权限、写入 cron、注册 hotplug、把路径加入 `/etc/sysupgrade.conf`，然后运行一次认证。看到 `认证成功` 或 `当前已在线` 即可。
 
+## AI 一键部署（小白）
+
+不想手动 SSH？把 [docs/ai-deploy.md](docs/ai-deploy.md) 里的提示词整段发给能执行命令的 AI 工具（DeepSeek Harness、Claude Code、Codex CLI、Cursor Terminal），它会先问参数，再帮你克隆、写配置、`--dry-run`、安装和验证。
+
+- 适合：第一次用 OpenWrt，不熟悉 `vi`、cron、hotplug。
+- 不适合：Portal 是 RSA/802.1X，或学校禁止路由器共享。
+- 安全：密码只写进路由器 `/etc/campus-login.conf`；用云端 AI 时先确认工具是否上传对话。
+
 ## 配置说明
 
 配置文件：`/etc/campus-login.conf`（安装时从 `files/campus-login.conf` 或示例复制）。
@@ -243,6 +251,7 @@ Portal 类型差异（一句话）：
 10. **换学校怎么改？** 按“适配其他学校”抓一次请求，改 `PORTAL`、`ACNAME`、`VLAN` 和两个接口路径即可。
 11. **会不会违反校规？** 取决于学校规定；本项目不承诺规避检测，风险由使用者承担。
 12. **学校要求停止怎么办？** 立即停止并删除脚本、配置和日志，不做对抗。
+13. **不会 SSH，能让 AI 帮我装吗？** 可以，按 [AI 一键部署](docs/ai-deploy.md) 复制提示词给能执行命令的 AI 工具。
 
 更多问答见 [docs/faq.md](docs/faq.md)。
 
@@ -289,6 +298,7 @@ aute-wifi-openwrt-autologin/
 └── docs/
     ├── protocol.md
     ├── schools.md
+    ├── ai-deploy.md
     ├── faq.md
     └── troubleshooting.md
 ```
