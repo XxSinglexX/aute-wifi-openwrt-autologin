@@ -297,6 +297,7 @@ aute-wifi-openwrt-autologin/
 
 - OpenWrt / ImmortalWrt 社区与 BusyBox。
 - 所有在论坛、博客分享 Portal 抓包思路的人。
+- DeepSeek Harness（DSH）—— 在本项目的文档整理、脚本校对和发布流程中提供了协助。
 - 本项目为个人实践，与 AuteWiFi（安冉云/大学掌）及学校网络管理部门无隶属关系。
 
 ## License
