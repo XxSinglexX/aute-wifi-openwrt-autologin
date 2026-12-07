@@ -1,0 +1,53 @@
+# ============================================================
+# AuteWiFi（安冉云 / 大学掌）校园网自动认证配置
+#
+# 复制为 /etc/campus-login.conf，或复制为 files/campus-login.conf
+# 后由 install.sh 安装。不要把填好的真实配置提交到 Git。
+# 所有 [XXX] 都是占位符，必须替换成自己的值。
+# ============================================================
+
+# Portal 地址：浏览器打开认证页后的地址，只保留 scheme://host:port
+# 例如 http://10.0.0.1:6060，不要带 /portal.do 或查询参数
+PORTAL="http://[PORTAL_IP]:6060"
+
+# 账号：学号/手机号 + 运营商后缀
+# 运营商后缀问学校，或看登录页的账号提示；例如 20230001@telecom
+USERID="[USERNAME]@[OPERATOR]"
+
+# 校园网密码
+PASSWD="[PASSWORD]"
+
+# AC 名称：F12 抓 PortalJsonAction.do 请求里的 wlanacname 参数
+ACNAME="[AC_NAME]"
+
+# VLAN：同一个请求里的 vlan 参数；没有就填 0
+VLAN="[VLAN_ID]"
+
+# 连接校园网的接口名：ip addr 或 uci show network 查看
+# STA 模式通常叫 campus，WAN 口接网线则填 wan
+IFACE="campus"
+
+# STA 设备名，仅 hotplug 在 INTERFACE 为空时用于匹配
+# 用 iw dev 或 uci show wireless 查看，例如 phy1-sta0
+STA_DEVICE="phy1-sta0"
+
+# 在线检测地址：未认证时会被劫持，响应里含 portal.do
+CHECK_URL="http://2.2.2.2/"
+
+# 单次 HTTP 超时（秒）
+HTTP_TIMEOUT="8"
+
+# User-Agent；一般不用改
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+# 日志文件；超过 256 KB 自动截断
+LOG="/var/log/campus-login.log"
+
+# 单实例锁目录
+LOCK_DIR="/var/run/campus-login.lock"
+
+# 设为 1 可跳过在线检测，强制重新认证（也可用 --force）
+FORCE="0"
+
+# 设为 1 输出调试信息（密码会打码）
+DEBUG="0"

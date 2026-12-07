@@ -1,0 +1,26 @@
+# 配置文件：可能包含账号密码，默认忽略；示例文件保留
+*.conf
+!*.conf.example
+!campus-login.conf.example
+
+# 日志与抓包
+*.log
+*.pcap
+*.cap
+
+# 备份与打包
+backup/
+*.bak
+*.bak.*
+*.tar.gz
+*.tgz
+*.zip
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/

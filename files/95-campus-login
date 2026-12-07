@@ -1,0 +1,25 @@
+#!/bin/sh
+# ============================================================
+# AuteWiFi 校园网认证 hotplug 触发器
+# 接口 up 后延迟 3 秒在后台认证，不阻塞 hotplug。
+# 安装位置：/etc/hotplug.d/iface/95-campus-login
+# ============================================================
+
+[ "$ACTION" = "ifup" ] || exit 0
+
+[ -f /etc/campus-login.conf ] && . /etc/campus-login.conf
+IFACE="${IFACE:-campus}"
+STA_DEVICE="${STA_DEVICE:-phy1-sta0}"
+
+if [ "$INTERFACE" = "$IFACE" ]; then
+  :
+elif [ -z "$INTERFACE" ] && [ "$DEVICE" = "$STA_DEVICE" ]; then
+  :
+else
+  exit 0
+fi
+
+[ -x /etc/campus-login.sh ] || exit 0
+
+( sleep 3; /etc/campus-login.sh ) >/dev/null 2>&1 &
+exit 0
