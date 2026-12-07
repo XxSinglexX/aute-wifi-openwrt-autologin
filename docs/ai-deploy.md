@@ -2,6 +2,12 @@
 
 > 适合第一次用 OpenWrt、不想手动敲命令的人。AI 负责执行和排错，账号、Portal 参数仍要你自己提供。
 
+## 3 步搞定
+
+1. 路由器开 SSH，准备好校园网账号和 Portal 参数。
+2. 把下面的提示词整段发给能执行命令的 AI 工具。
+3. 回答 6 个问题，AI 先 `--dry-run` 再安装，最后按“装完怎么验收”检查。
+
 ## 你需要准备
 
 1. 路由器已联网、已开 SSH（OpenWrt 默认 `root@192.168.1.1`）。
@@ -49,6 +55,7 @@ https://github.com/XxSinglexX/aute-wifi-openwrt-autologin
 - 不要编造 PORTAL、ACNAME、VLAN；不知道就停下来问我，或教我抓包。
 - 不要改 LAN IP、不要改防火墙默认策略、不要执行 `rm -rf`。
 - 密码只写入 `/etc/campus-login.conf`，不要在聊天里回显。
+- 安装成功后删除 `/tmp` 仓库里的 `files/campus-login.conf`，避免密码留在临时目录。
 - 每次改文件前先备份；最后列出改了哪些文件。
 - 我确认前不要执行安装命令。
 ```
